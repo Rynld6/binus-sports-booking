@@ -1,8 +1,3 @@
-/*
- * Web server kecil yang menyambungkan tampilan Figma (folder web/) dengan logika booking.c.
- * booking.c dipakai apa adanya: printf-nya ditangkap supaya pesan Error/Sukses bisa dikirim ke browser.
- * Kompilasi: gcc server.c -o booking_web.exe -lws2_32
- */
 #ifdef _WIN32
 #define _CRT_RAND_S
 #include <winsock2.h>
@@ -106,7 +101,6 @@ static void j_booking(const Booking *b) {
           time(NULL) < slot_start(b->date, b->slot) ? "true" : "false");
     j_raw("},");
 }
-/* Urutan & filter booking mengikuti baris yang dicetak booking.c ("BK00001 | ...") */
 static void j_bookings_from_output(const char *key) {
     const char *p = out_buf;
     j_raw("\"%s\":[", key);
@@ -124,7 +118,6 @@ static void j_bookings_from_output(const char *key) {
     j_close(']');
 }
 
-/* ---------- parameter form ---------- */
 static int hexval(char c) {
     if (c >= '0' && c <= '9') return c - '0';
     c |= 32;
@@ -155,7 +148,6 @@ static int param_int(const char *body, const char *key) {
     return b[0] ? atoi(b) : -1;
 }
 
-/* ---------- sesi web ---------- */
 #define WEB_SESSIONS 64
 typedef struct { char token[33], userId[16]; time_t lastActive; } WebSession;
 static WebSession web[WEB_SESSIONS];
