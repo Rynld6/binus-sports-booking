@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: binus-sports-booking-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /
